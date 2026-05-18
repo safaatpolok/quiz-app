@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+    <!-- Welcome Screen -->
+    <div id="welcomeScreen" class="screen active">
+      <h1>🎯 JavaScript Quiz</h1>
+      <p class="subtitle">আপনার JavaScript জ্ঞান পরীক্ষা করুন</p>
+      <div class="quiz-info">
+        <div class="info-item">
+          <span class="icon">📝</span>
+          <div>
+            <h3>মোট প্রশ্ন</h3>
+            <p id="totalQuestions">10</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <span class="icon">⏱️</span>
+          <div>
+            <h3>সময়</h3>
+            <p>প্রতি প্রশ্নে 30 সেকেন্ড</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <span class="icon">🏆</span>
+          <div>
+            <h3>পাস মার্ক</h3>
+            <p>60%</p>
+          </div>
+        </div>
+      </div>
+      <button id="startBtn" class="btn btn-primary">শুরু করুন</button>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quizScreen" class="screen">
+      <div class="quiz-header">
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <div class="quiz-stats">
+          <span>প্রশ্ন: <strong id="currentQuestion">1</strong>/<strong id="totalQuestionsDisplay">10</strong></span>
+          <span>সময়: <strong id="timer">30</strong>s</span>
+          <span>স্কোর: <strong id="currentScore">0</strong></span>
+        </div>
+      </div>
+
+      <div class="question-container">
+        <h2 id="questionText" class="question-text"></h2>
+        <div id="optionsContainer" class="options-container"></div>
+      </div>
+
+      <div class="quiz-footer">
+        <button id="nextBtn" class="btn btn-primary" disabled>পরবর্তী প্রশ্ন</button>
+      </div>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="resultScreen" class="screen">
+      <div class="result-container">
+        <div id="resultIcon" class="result-icon">🎉</div>
+        <h1 id="resultTitle" class="result-title">অভিনন্দন!</h1>
+        <p id="resultMessage" class="result-message"></p>
+
+        <div class="score-display">
+          <div class="score-circle">
+            <span id="finalScore" class="final-score">0</span>
+            <span class="score-total">/10</span>
+          </div>
+          <p class="percentage" id="percentage">0%</p>
+        </div>
+
+        <div class="result-details">
+          <div class="detail-item correct">
+            <span class="detail-icon">✅</span>
+            <div>
+              <h4>সঠিক উত্তর</h4>
+              <p id="correctAnswers">0</p>
+            </div>
+          </div>
+          <div class="detail-item wrong">
+            <span class="detail-icon">❌</span>
+            <div>
+              <h4>ভুল উত্তর</h4>
+              <p id="wrongAnswers">0</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button id="reviewBtn" class="btn btn-secondary">Review করুন</button>
+          <button id="restartBtn" class="btn btn-primary">আবার চেষ্টা করুন</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Review Screen -->
+    <div id="reviewScreen" class="screen">
+      <h2>📊 Review - সব প্রশ্ন এবং উত্তর</h2>
+      <div id="reviewContainer" class="review-container"></div>
+      <button id="backToResultBtn" class="btn btn-primary">Result এ ফিরে যান</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
